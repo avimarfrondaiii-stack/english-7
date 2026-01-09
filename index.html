@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun English Lessons: Facts and Stories (Grade 7 - 50 Items)</title>
+    <script src="https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+    <style>
+        /* BRIGHT COLORS FOR FUN LEARNING */
+        :root {
+            --primary: #007bff; /* Bright Blue for main text/headers */
+            --secondary: #ffc107; /* Bright Yellow for accents */
+            --accent: #28a745; /* Vibrant Green for highlights/buttons */
+            --danger: #fd7e14; /* Vibrant Orange for important boxes */
+            --interactive: #e83e8c; /* Vibrant Pink for interactivity */
+            --light: #f8f9fa;
+            --white: #ffffff;
+            --section-bg: #e2f0fb; /* Light Blue for sections */
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Comic Sans MS', cursive, sans-serif; /* Fun font for kids - Used for non-discussion parts */
+            background: var(--light);
+            color: #333;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+            transition: all 0.4s ease;
+        }
+
+        /* Discussion Panel - TARGETED FONT CHANGE */
+        #discussion {
+            flex: 1; /* Take up remaining space by default */
+            padding: 20px 40px;
+            background: var(--white);
+            overflow-y: auto;
+            border-right: 4px dashed #ccc; /* Fun border */
+            transition: 0.4s;
+            /* **NEW FONT STYLE APPLIED HERE** */
+            font-family: 'Times New Roman', Times, serif; 
+        }
+
+        /* Activity Panel */
+        #activity {
+            width: 450px; /* Default width */
+            min-width: 300px; /* Minimum width for small screens */
+            padding: 30px;
+            background: var(--section-bg);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            transition: 0.4s;
+            position: relative;
+        }
+
+        /* Utility classes for Toggling Views */
+
+        /* 1. Hiding Activity (when 'Hide Tasks' is clicked) */
+        #activity.hidden {
+            width: 0 !important; 
+            padding: 0 !important; 
+            opacity: 0; 
+            pointer-events: none; 
+            min-width: 0;
+        }
+
+        /* 2. Full View (when 'Big Screen' is clicked on Activity) */
+        .container.activity-full #discussion {
+            display: none; /* Hide discussion */
+            flex: 0;
+        }
+        .container.activity-full #activity {
+            width: 100vw; /* Activity takes full width */
+            flex: none;
+        }
+
+
+        /* Titles and Headers */
+        h1 { color: var(--interactive); font-size: 2.2em; text-align: center; }
+        h3 { 
+            color: var(--primary); 
+            font-size: 1.5em; 
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        /* General Buttons */
+        button {
+            padding: 10px 14px;
+            border: none;
+            border-radius: 20px; 
+            cursor: pointer;
+            font-weight: 700;
+            transition: 0.2s;
+            box-shadow: 0 4px 0 0 #333;
+        }
+        button:active { transform: translateY(4px); box-shadow: none; }
+
+        /* Activity Items and Input */
+        .activity-card {
+            background: var(--white);
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 6px 0 0 #ccc;
+            line-height: 1.5;
+        }
+        .activity-card label {
+            display: block;
+            margin: 5px 0;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 5px;
+            transition: background 0.1s;
+        }
+        .activity-card label:hover {
+            background: #ffe6f5; /* Light pink hover */
+        }
+        .activity-card input[type="radio"] {
+            margin-right: 8px;
+        }
+
+        /* Feedback and Results */
+        .result-box {
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 6px;
+            font-size: 1em;
+            font-weight: bold;
+            animation: fadeIn 0.5s;
+        }
+        .result-correct {
+            background: #d4edda; /* Success Green */
+            border: 1px solid var(--accent);
+            color: var(--accent);
+        }
+        .result-incorrect {
+            background: #f8d7da; /* Error Red */
+            border: 1px solid #dc3545;
+            color: #dc3545;
+        }
+        
+        /* Buttons */
+        .btn-check {
+            background: var(--primary);
+            color: white;
+            padding: 8px 12px;
+            font-size: 0.8em;
+            margin-top: 10px;
+            margin-right: 5px;
+            box-shadow: 0 3px 0 0 #0056b3;
+        }
+        .btn-check:active { transform: translateY(3px); box-shadow: none; }
+        .btn-check:disabled {
+            background: #ccc;
+            box-shadow: 0 3px 0 0 #999;
+            cursor: not-allowed;
+        }
+
+        .btn-recommend {
+            background: var(--interactive);
+            color: white;
+            padding: 12px 18px;
+            width: 100%;
+            margin-bottom: 10px;
+            box-shadow: 0 5px 0 0 #a02860;
+        }
+        .btn-recommend:active { transform: translateY(5px); box-shadow: none; }
+
+        .btn-results {
+            background: var(--danger);
+            color: white;
+            padding: 12px 18px;
+            width: 100%;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 0 0 #a94b0e;
+        }
+        .btn-results:active { transform: translateY(5px); box-shadow: none; }
+
+        .btn-download {
+            background: #6f42c1; /* Purple */
+            color: white;
+            padding: 12px 18px;
+            width: 100%;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 0 0 #4e299b;
+        }
+        .btn-download:active { transform: translateY(5px); box-shadow: none; }
+
+
+        /* Recommendation Box */
+        #recommendation-box {
+            background: #d1ecf1; /* Info blue/cyan */
+            border: 2px solid #007bff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        #recommendation-box h4 {
+            color: var(--primary);
+            margin-top: 0;
+        }
+
+        /* Score Box */
+        #score-box {
+            background: #fff3cd; 
+            border: 2px solid var(--secondary); 
+            padding: 15px; 
+            border-radius: 10px; 
+            margin-bottom: 10px; 
+            text-align: center;
+        }
+        .lesson-point {
+            margin-left: 20px;
+            margin-bottom: 10px;
+            border-left: 3px solid var(--interactive);
+            padding-left: 10px;
+        }
+
+        .core-competency {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .example-box {
+            background: #fff5e6;
+            border: 1px solid var(--danger);
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="mainContainer">
+    <section id="discussion">
+        <div class="toolbar">
+            <button class="btn-zoom" onclick="adjustZoom(0.1)">Big Text +</button>
+            <button class="btn-zoom" onclick="adjustZoom(-0.1)">Small Text -</button>
+            <button class="btn-ppt" onclick="makePPT()">Save Lesson</button>
+            <button class="btn-toggle" onclick="toggleActivity()">Hide Tasks</button>
+            <a href="https://www.youtube.com/watch?v=F3zW6gE09E8" target="_blank" class="btn-vid">See Video Tricks!</a>
+        </div>
+
+        <div class="zoom-wrapper" id="zoomTarget">
+            <h1>Detailed Discussion of English 7 Quarter 3 Topics (Weeks 1-7)</h1>
+            <p>This module covers the core concepts needed to understand, critique, and create **informational texts**, with a strong focus on journalistic style and critical reading skills.</p>
+
+            ---
+
+            <h3 id="week1-title">Week 1: Text Structure and Organizational Efficiency
+            </h3>
+            <p class="core-competency"><em>**Core Competency:** Examine text structures of expository texts, specifically Comparison and Contrast, and examine linguistic features as tools to achieve organizational efficiency through transition devices.</em></p>
+            
+            <div class="lesson-point">
+                **Comparison and Contrast Structure:** This organizational pattern systematically highlights **similarities** and **differences** between two or more subjects (e.g., K-pop vs. OPM).
+                <ul>
+                    <li>**Block Method:** Discussion is grouped entirely by subject. You cover all points (History, Style, Popularity) of K-pop, and *then* cover all points (History, Style, Popularity) of OPM. This method is simpler for short, easily understood texts.</li>
+                    <li>**Point-by-Point Method:** Discussion is grouped entirely by the criteria of comparison. You discuss K-pop's **History**, then OPM's **History**; then K-pop's **Style**, then OPM's **Style**. This method is better for long, complex topics as it forces the reader to directly compare the two subjects repeatedly.</li>
+                </ul>
+            </div>
+            
+            <div class="lesson-point">
+                **Transition Devices:** These are crucial linguistic tools that ensure **coherence** (logical connection) and **cohesion** (smooth flow). They signal the relationship between ideas.
+                <div class="example-box">
+                    **Example Transitions:**
+                    * **For Similarity:** *similarly, likewise, both, in the same way.*
+                    * **For Contrast:** *however, on the other hand, in contrast, unlike, conversely.*
+                    * **Example Sentence:** "OPM artists often write emotional ballads; **on the other hand,** K-pop groups focus more on synchronized choreography."
+                </div>
+            </div>
+            
+            ---
+
+            <h3 id="week2-title">Week 2: Critical Comprehension and Inference
+            </h3>
+            <p class="core-competency"><em>**Core Competency:** Extract significant information and draw inferences and conclusions to formulate sound judgment, particularly regarding the author’s purpose and target audience.</em></p>
+            
+            <div class="lesson-point">
+                **Inference:** This is the act of **reading between the lines.** It requires combining the **textual evidence** (clues directly stated) with your **prior knowledge** or *schema* (what you already know about the topic) to arrive at a logical, reasoned conclusion not explicitly mentioned by the author.
+            </div>
+            
+            <div class="lesson-point">
+                **Author's Purpose:** Understanding the *motive* behind the text. Common purposes include:
+                <ul>
+                    <li>**To Inform:** Provides facts, details, and objective data (e.g., a scientific report).</li>
+                    <li>**To Persuade:** Attempts to convince the reader to agree with an opinion or take action (e.g., an editorial).</li>
+                    <li>**To Entertain:** Provides enjoyment (e.g., a humorous anecdote in an introduction).</li>
+                </ul>
+            </div>
+            <div class="lesson-point">
+                **Target Audience:** Determining the intended reader (e.g., high school students, engineers, general public). This guides your evaluation of the text's clarity and appropriateness.
+                <div class="example-box">
+                    **Example:** If a text uses words like *photosynthesis* and *eutrophication* without defining them, you can infer the **Target Audience** is likely **Specialists/Scientists**, and the **Author's Purpose** is **To Inform** colleagues.
+                </div>
+            </div>
+
+            ---
+
+            <h3 id="week3-title">Week 3: Non-Linear Texts and Visual Representation
+            </h3>
+            <p class="core-competency"><em>**Core Competency:** Analyze how non-linear texts (graphic organizers) represent and/or summarize the contents of informational texts, and apply multimodal elements appropriate to the text delivery.</em></p>
+            
+            <div class="lesson-point">
+                **Linear vs. Non-Linear Texts:**
+                <ul>
+                    <li>**Linear Texts:** Read sequentially, from beginning to end (e.g., paragraphs, essays).</li>
+                    <li>**Non-Linear Texts:** Use visual or spatial arrangement to communicate, making information accessible at a glance (e.g., tables, graphs, **graphic organizers**).</li>
+                </ul>
+            </div>
+            
+            <div class="lesson-point">
+                **Common Graphic Organizers:**
+                * **Concept Map:** Shows relationships between different concepts (hierarchical).
+                * **Flow Chart:** Shows a **sequence** of steps or a process.
+                * **Comparison Table:** Organizes the features of two or more items side-by-side.
+            </div>
+            <div class="lesson-point">
+                **Multimodal Elements:** The combination of different *modes* to create meaning. This often involves analyzing the use of:
+                <div class="example-box">
+                    **Modes and Examples:**
+                    * **Linguistic:** The words themselves.
+                    * **Visual:** Images, color, font size, charts.
+                    * **Spatial:** Layout, proximity of elements on the page.
+                    * **Example:** An Infographic is highly multimodal, combining linguistic text with visual charts and strategic spatial layout.
+                </div>
+            </div>
+
+            ---
+            
+            <h3 id="week4-title">Week 4: Journalistic Texts, Diction, and Evidence Techniques
+            </h3>
+            <p class="core-competency"><em>**Core Competency:** Examine the quality and structure of a news article. Analyze the text’s diction and distinguish varied techniques of quoting, paraphrasing, and summarizing (Q-P-S).</em></p>
+
+            <div class="lesson-point">
+                **Diction and Style:** In journalism, effective style demands: **Precision** (using the *exact* word), **Simplicity** (avoiding jargon), and **Brevity** (being concise).
+                <div class="example-box">
+                    **Example of Diction:** Instead of saying, "A massive number of citizens are presently utilizing public transport," a journalist writes, "**Many commuters use public transportation.**" (Precise, Simple, Brief)
+                </div>
+            </div>
+            <div class="lesson-point">
+                **Q-P-S (Quoting, Paraphrasing, Summarizing):** Techniques for integrating external source material seamlessly.
+                <ul>
+                    <li>**Quoting:** Using the source’s **exact words**. Use quotation marks. Best for impactful statements or unique definitions.</li>
+                    <li>**Paraphrasing:** Restating the source's passage **in your own words**. It maintains the length and focus of the original passage.</li>
+                    <li>**Summarizing:** Condensing the source's main ideas into a **shorter overview**. Best for giving context or background.</li>
+                </ul>
+            </div>
+            
+
+            ---
+
+            <h3 id="week5-title">Week 5: Veracity, Fact vs. Opinion, and Propaganda
+            </h3>
+            <p class="core-competency"><em>**Core Competency:** Distinguish facts from claims/opinions. Determine the veracity of information. Analyze propaganda techniques in journalistic texts.</em></p>
+            
+            <div class="lesson-point">
+                **Fact vs. Opinion:**
+                * A **Fact** is a verifiable statement that can be proven true or false (e.g., "The Philippines has over 7,000 islands.").
+                * An **Opinion** is a belief, judgment, or feeling (e.g., "The Philippines has the most beautiful beaches.").
+                * **Veracity** (truthfulness) is determined by checking the evidence for a statement against reliable sources.
+            </div>
+            <div class="lesson-point">
+                **Propaganda Techniques** (Rhetorical devices used to influence audiences, often through emotional appeals or distortion):
+                <ul>
+                    <li>**Testimonials:** An endorsement by a famous person or respected authority (e.g., "Actress X uses this soap, so should you!").</li>
+                    <li>**Plain Folks:** Convincing the audience that an idea or product is good because it is used by "ordinary people" (e.g., a rich politician shown eating street food).</li>
+                    <li>**Fear Appeals:** Warning the audience of a negative outcome if they don't follow a specific course of action (e.g., "If you don't save now, you will regret it when the typhoon hits!").</li>
+                    <li>**Bandwagon:** Urging the audience to join because "everyone else is doing it."</li>
+                </ul>
+            </div>
+            
+
+            ---
+
+            <h3 id="week6-title">Week 6: Organizing and Drafting Informational Texts
+            </h3>
+            <p class="core-competency"><em>**Core Competency:** Organize significant information using various techniques. Identify the text type appropriate for one’s purpose.</em></p>
+
+            <div class="lesson-point">
+                **Pre-writing Tools:** Before drafting, writers use tools like formal **Outlines**, Venn Diagrams, and cluster maps to ensure their ideas are logically structured and supported by evidence.
+            </div>
+            <div class="lesson-point">
+                **Inverted Pyramid:** This is the standard organizational model for news reporting. Information is structured in descending order of importance, ensuring the crucial facts are delivered first.
+                <ol>
+                    <li>**The Lead (The Top):** The most essential information, answering the 5 Ws and 1 H (Who, What, When, Where, Why, How). This must hook the reader.</li>
+                    <li>**The Body:** Important details, supporting quotes, and context.</li>
+                    <li>**The Tail (The Bottom):** Extra, less essential information or background material. This is where an editor would cut if space were limited.</li>
+                </ol>
+            </div>
+            
+            <div class="example-box">
+                **Example Lead (The 5 Ws):** A fire broke out (What) in a residential area (Where) last night (When), displacing fifty families (Who). The cause is under investigation (Why/How).
+            </div>
+
+            ---
+
+            <h3 id="week7-title">Week 7: Publishing and Revision
+            </h3>
+            <p class="core-competency"><em>**Core Competency:** Publish a multimodal informational text. Revise the text for coherence and grammar/mechanical errors.</em></p>
+
+            <div class="lesson-point">
+                **Revision vs. Editing (Two different stages!):**
+                <ul>
+                    <li>**Revision (The BIG Picture):** Focuses on improving **Content, Clarity, Organization,** and **Coherence** (flow). This involves adding, deleting, substituting, or rearranging large chunks of text.</li>
+                    <li>**Editing (The SMALL Details):** Focuses on correcting **Mechanics,** which includes errors in grammar, punctuation, spelling, and capitalization.</li>
+                </ul>
+            </div>
+            
+            <div class="lesson-point">
+                **Multimodal Publishing:** The final product (often a newsletter or infographic) must effectively combine text with visual and spatial elements (font, color, image placement) to appeal to the target audience and convey the message clearly.
+                <div class="example-box">
+                    **Example:** A writer **Revises** a newsletter by moving the chart on data collection to the top, improving the organization. They then **Edit** by changing "The data shows they is wrong" to "The data shows **it is** wrong," fixing the grammar.
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <section id="activity">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2 style="margin: 0; color: var(--interactive);">Task Time! (50 Questions)</h2>
+            <button class="btn-full" id="fullBtn" onclick="toggleFullView()">Big Screen</button>
+        </div>
+
+        <div class="learner-info-card">
+            <h4 style="margin-top: 0; color: var(--primary);">Tell us about you!</h4>
+            <label for="learner-name">Name:</label>
+            <input type="text" id="learner-name" placeholder="Your Full Name">
+            
+            <label for="learner-grade">Grade Level:</label>
+            <input type="text" id="learner-grade" value="Grade 7 (Default)" disabled>
+            
+            <label for="learner-section">Section:</label>
+            <input type="text" id="learner-section" placeholder="Your Section (e.g., Diamond, Sampaguita)">
+        </div>
+        
+        <h4 style="color: var(--danger);">Select your answers, then click "Show Final Score" to check all results at once!</h4>
+
+        <button class="btn-results" onclick="processAllAnswers(); showFinalScore();">Show Final Score</button>
+        <button class="btn-download" onclick="processAllAnswers(); downloadResults();">Download Results</button>
+
+        <div id="score-box" style="display:none;">
+            <h4>Your Results Summary</h4>
+            <p id="score-text">...</p>
+        </div>
+        
+        <button class="btn-recommend" onclick="processAllAnswers(); showRecommendation();">Show Study Recommendation</button>
+
+        <div id="recommendation-box" style="display:none;">
+            <h4>Study Focus Recommended</h4>
+            <p id="recommendation-text">Based on your incorrect answers, we recommend focusing on...</p>
+        </div>
+
+        <div id="activity-list">
+            </div>
+    </section>
+</div>
+
+<script>
+    // 1. Zoom Logic
+    let currentScale = 1;
+    function adjustZoom(amount) {
+        currentScale += amount;
+        document.getElementById('zoomTarget').style.transform = `scale(${currentScale})`;
+    }
+
+    // 2. View Toggles (Full Screen)
+    function toggleActivity() {
+        const act = document.getElementById('activity');
+        const btn = event.target;
+        act.classList.toggle('hidden');
+        btn.innerText = act.classList.contains('hidden') ? "Show Tasks" : "Hide Tasks";
+        // When activity is hidden, discussion naturally expands because of flex: 1.
+    }
+
+    function toggleFullView() {
+        const container = document.getElementById('mainContainer');
+        const btn = document.getElementById('fullBtn');
+        
+        // Toggle the full-view class on the container, which handles the CSS changes
+        container.classList.toggle('activity-full'); 
+        
+        if(container.classList.contains('activity-full')) {
+            btn.innerText = "Exit Big Screen";
+        } else {
+            btn.innerText = "Big Screen";
+        }
+    }
+
+    // 4. Activity Items and Model Answers (50 Questions)
+    const items = [
+        // W1: Comparison/Contrast & Transition Devices (8 questions)
+        {id: 1, cat: "W1: Comparison/Contrast", q: "Which method of comparison discusses all points of Topic A before moving entirely to Topic B?", options: {A: "Point-by-Point Method", B: "Block Method", C: "Alternating Method", D: "Topic-Sequence Method"}, answer: "B"},
+        {id: 2, cat: "W1: Comparison/Contrast", q: "Which transition device is used to signal a relationship of SIMILARITY?", options: {A: "In contrast", B: "On the other hand", C: "Similarly", D: "Although"}, answer: "C"},
+        {id: 3, cat: "W1: Comparison/Contrast", q: "What does the transition marker 'unlike' indicate in a comparison essay?", options: {A: "Cause and effect", B: "Emphasis", C: "Difference/Contrast", D: "Additional information"}, answer: "C"},
+        {id: 4, cat: "W1: Comparison/Contrast", q: "For a very long, complex essay, which comparison method is often preferred for maintaining clarity?", options: {A: "Block Method", B: "Point-by-Point Method", C: "Summarizing Method", D: "Descriptive Method"}, answer: "B"},
+        {id: 5, cat: "W1: Comparison/Contrast", q: "A student is writing an essay about two types of renewable energy. Which technique is essential for achieving organizational efficiency?", options: {A: "Using lengthy descriptions", B: "Employing transitional devices", C: "Limiting the audience to experts", D: "Writing in the passive voice"}, answer: "B"},
+        {id: 6, cat: "W1: Comparison/Contrast", q: "Which transitional word indicates that the following information is an example or illustration?", options: {A: "Therefore", B: "However", C: "For instance", D: "Consequently"}, answer: "C"},
+        {id: 7, cat: "W1: Comparison/Contrast", q: "Which of the following is NOT a strategy for developing ideas using comparison and contrast?", options: {A: "Venn Diagram", B: "Block Method", C: "Outlining", D: "Anecdotal Method"}, answer: "D"},
+        {id: 8, cat: "W1: Comparison/Contrast", q: "The transition 'while' is typically used to show:", options: {A: "Time sequence", B: "Contrast", C: "Addition", D: "Conclusion"}, answer: "B"},
+
+        // W2: Inference, Purpose, Audience (8 questions)
+        {id: 9, cat: "W2: Inference/Audience/Purpose", q: "When you use textual clues and your own prior knowledge to figure out something unstated by the author, you are performing a/an:", options: {A: "Literal Comprehension", B: "Prediction", C: "Inference", D: "Paraphrase"}, answer: "C"},
+        {id: 10, cat: "W2: Inference/Audience/Purpose", q: "If a text is highly technical and contains specialized vocabulary about medicine, the likely target audience is:", options: {A: "Laypeople", B: "Experts", C: "Children", D: "General Public"}, answer: "B"},
+        {id: 11, cat: "W2: Inference/Audience/Purpose", q: "A text that primarily uses statistical data and logical arguments to convince readers to recycle has what author's purpose?", options: {A: "To inform", B: "To entertain", C: "To narrate", D: "To persuade"}, answer: "D"},
+        {id: 12, cat: "W2: Inference/Audience/Purpose", q: "Why is it important to determine the author's purpose and target audience?", options: {A: "To use the text for narrative writing", B: "To ignore the text if it is persuasive", C: "To accurately grasp the message's meaning", D: "To practice spelling and grammar"}, answer: "C"},
+        {id: 13, cat: "W2: Inference/Audience/Purpose", q: "Which element must be included in an informational text for a reader to draw a sound inference?", options: {A: "A rhetorical question", B: "Vivid imagery", C: "Textual evidence/Clues", D: "A strong opinion"}, answer: "C"},
+        {id: 14, cat: "W2: Inference/Audience/Purpose", q: "A newspaper article about a local festival that focuses mainly on the dates, times, and activities has the primary purpose of:", options: {A: "To entertain", B: "To inform", C: "To criticize", D: "To persuade"}, answer: "B"},
+        {id: 15, cat: "W2: Inference/Audience/Purpose", q: "The two 'ingredients' for making a strong inference are the words on the page and:", options: {A: "The writer's biography", B: "Your prior knowledge/Schema", C: "The length of the text", D: "The opinion of an expert"}, answer: "B"},
+        {id: 16, cat: "W2: Inference/Audience/Purpose", q: "A text written with a very simple, direct style and using large fonts is likely targeting which audience?", options: {A: "Managerial staff", B: "Rank-and-file employees", C: "Younger students/Laypeople", D: "Experts in the field"}, answer: "C"},
+
+        // W3: Non-Linear Texts (Charts/Maps) & Multimodal (7 questions)
+        {id: 17, cat: "W3: Non-Linear/Multimodal", q: "A **Venn Diagram** is the most appropriate graphic organizer for summarizing information that primarily shows:", options: {A: "A sequence of events", B: "Cause and effect", C: "Similarities and Differences", D: "Hierarchical ranking"}, answer: "C"},
+        {id: 18, cat: "W3: Non-Linear/Multimodal", q: "Which element represents a **non-linear text**?", options: {A: "A paragraph read top-to-bottom", B: "A detailed description of an event", C: "A bar chart showing student grades", D: "A concluding sentence"}, answer: "C"},
+        {id: 19, cat: "W3: Non-Linear/Multimodal", q: "What defines a **Multimodal Text**?", options: {A: "A text written only by a journalist", B: "A text that uses multiple modes (e.g., words, images, sound)", C: "A text with many transition devices", D: "A text that only discusses facts"}, answer: "B"},
+        {id: 20, cat: "W3: Non-Linear/Multimodal", q: "How do animations or visual elements in an informational text aid the reader?", options: {A: "They confuse the reader with too much color.", B: "They replace the need for written text.", C: "They help achieve the intended meaning and simplify complex ideas.", D: "They only serve as decoration."}, answer: "C"},
+        {id: 21, cat: "W3: Non-Linear/Multimodal", q: "A graphic organizer showing the steps of the writing process (Pre-writing → Drafting → Revising...) is likely a:", options: {A: "Venn Diagram", B: "Comparison Table", C: "Flow Chart", D: "Concept Map"}, answer: "C"},
+        {id: 22, cat: "W3: Non-Linear/Multimodal", q: "Analyzing real-world issues in informational texts allows learners to:", options: {A: "Focus only on fictional details.", B: "Avoid thinking critically about the text.", C: "Connect the text content to their own life and society.", D: "Only compare two different items."}, answer: "C"},
+        {id: 23, cat: "W3: Non-Linear/Multimodal", q: "What is the primary function of a graphic organizer like a Concept Map in analyzing expository texts?", options: {A: "To write a short story.", B: "To summarize and represent significant information.", C: "To find the author's opinion.", D: "To check the text's grammar."}, answer: "B"},
+
+        // W4: Journalistic Text, Diction, Q-P-S (7 questions)
+        {id: 24, cat: "W4: Diction/QPS", q: "**Diction** refers to the writer's choice of:", options: {A: "Paragraph structure", B: "Punctuation marks", C: "Words and phrases", D: "Topics and themes"}, answer: "C"},
+        {id: 25, cat: "W4: Diction/QPS", q: "Which Q-P-S technique uses the source's exact words and requires quotation marks?", options: {A: "Paraphrasing", B: "Summarizing", C: "Quoting", D: "Inferring"}, answer: "C"},
+        {id: 26, cat: "W4: Diction/QPS", q: "When you put a source's idea into your own words without changing the length, you are primarily:", options: {A: "Quoting", B: "Summarizing", C: "Paraphrasing", D: "Revising"}, answer: "C"},
+        {id: 27, cat: "W4: Diction/QPS", q: "If you need to shorten a long speech into just the main points for a news report, you should:", options: {A: "Quote the entire speech", B: "Paraphrase every sentence", C: "Summarize the speech", D: "Change the diction completely"}, answer: "C"},
+        {id: 28, cat: "W4: Diction/QPS", q: "The use of 'signal words' or phrases (e.g., 'according to') when incorporating evidence is primarily used for:", options: {A: "Making the text longer", B: "Attributing the source correctly", C: "Hiding the main idea", D: "Adding complexity"}, answer: "B"},
+        {id: 29, cat: "W4: Diction/QPS", q: "According to journalistic standards, what is the best word choice (diction) for a news report?", options: {A: "Emotional and passionate", B: "Slang and casual", C: "Objective and clear", D: "Complex and academic"}, answer: "C"},
+        {id: 30, cat: "W4: Diction/QPS", q: "What punctuation mark is used to separate a word/phrase signal (like 'The witness said') and the direct quote?", options: {A: "Semicolon", B: "Period", C: "Quotation marks", D: "Comma"}, answer: "D"},
+
+        // W5: Fact vs. Opinion & Propaganda (10 questions)
+        {id: 31, cat: "W5: Fact/Opinion/Propaganda", q: "A statement that can be proven true or false through evidence is a/an:", options: {A: "Opinion", B: "Belief", C: "Fact", D: "Inference"}, answer: "C"},
+        {id: 32, cat: "W5: Fact/Opinion/Propaganda", q: "Which statement is an **Opinion**?", options: {A: "The sun rises in the east.", B: "Cebu City is located in the Philippines.", C: "The new uniform design is very ugly.", D: "A square has four sides."}, answer: "C"},
+        {id: 33, cat: "W5: Fact/Opinion/Propaganda", q: "Propaganda that uses a celebrity or expert to promote a product is called:", options: {A: "Plain Folks", B: "Bandwagon", C: "Testimonial", D: "Name-Calling"}, answer: "C"},
+        {id: 34, cat: "W5: Fact/Opinion/Propaganda", q: "When a politician only speaks about positive things and avoids negative ones, they might be using which persuasive technique?", options: {A: "Fear Appeals", B: "Card Stacking", C: "Stereotyping", D: "Transfer"}, answer: "B"},
+        {id: 35, cat: "W5: Fact/Opinion/Propaganda", q: "A commercial shows a candidate eating street food and talking to vendors, claiming he is 'just like you.' This is an example of:", options: {A: "Testimonial", B: "Plain Folks", C: "Fear Appeals", D: "Glittering Generalities"}, answer: "B"},
+        {id: 36, cat: "W5: Fact/Opinion/Propaganda", q: "Which propaganda technique encourages the audience to adopt an idea simply because 'everyone else is doing it'?", options: {A: "Transfer", B: "Bandwagon", C: "Name-Calling", D: "Card Stacking"}, answer: "B"},
+        {id: 37, cat: "W5: Fact/Opinion/Propaganda", q: "The purpose of propaganda techniques in a journalistic text is generally to:", options: {A: "Inform the public objectively", B: "Persuade or manipulate the audience", C: "Provide verified facts", D: "Allow the reader to draw their own conclusions"}, answer: "B"},
+        {id: 38, cat: "W5: Fact/Opinion/Propaganda", q: "What is the primary way to determine the **veracity** of information?", options: {A: "By checking if you agree with it.", B: "By seeing how popular the article is.", C: "By cross-referencing with reliable sources/evidence.", D: "By reading only the headline."}, answer: "C"},
+        {id: 39, cat: "W5: Fact/Opinion/Propaganda", q: "A message using intense language about a dangerous situation to urge immediate action is likely employing:", options: {A: "Plain Folks", B: "Testimonial", C: "Fear Appeals", D: "Transfer"}, answer: "C"},
+        {id: 40, cat: "W5: Fact/Opinion/Propaganda", q: "Differentiating facts from opinions helps a learner to:", options: {A: "Write fiction stories.", B: "Accept all claims immediately.", C: "Formulate sound, critical judgment.", D: "Only read the first paragraph."}, answer: "C"},
+
+        // W6: News Organization (Inverted Pyramid) & Pre-writing (6 questions)
+        {id: 41, cat: "W6: News Organization", q: "The structure that arranges information in a news report from most important to least important is called the:", options: {A: "Block Structure", B: "Outline Structure", C: "Inverted Pyramid", D: "Sequence Structure"}, answer: "C"},
+        {id: 42, cat: "W6: News Organization", q: "Which part of the Inverted Pyramid contains the 5 Ws and 1 H (Who, What, When, Where, Why, How) of the news story?", options: {A: "The Tail", B: "The Body", C: "The Lead", D: "The Thesis"}, answer: "C"},
+        {id: 43, cat: "W6: News Organization", q: "Information that is considered 'extra' and could be cut without destroying the main story is placed in the:", options: {A: "Lead", B: "Body", C: "Tail", D: "Headline"}, answer: "C"},
+        {id: 44, cat: "W6: News Organization", q: "What is the key advantage of using the Inverted Pyramid structure in journalism?", options: {A: "It requires more compound sentences.", B: "It allows editors to easily cut the bottom.", C: "It hides the most important details.", D: "It is only used for persuasive texts."}, answer: "B"},
+        {id: 45, cat: "W6: News Organization", q: "Which tool is explicitly mentioned for organizing significant information in the pre-writing stage of a comparison essay?", options: {A: "Venn Diagram", B: "Story Map", C: "Mood Board", D: "Character Sketch"}, answer: "A"},
+        {id: 46, cat: "W6: News Organization", q: "The central idea or controlling statement of a text is known as the:", options: {A: "Transition Device", B: "Generalization", C: "Learning Competency", D: "Thesis"}, answer: "D"},
+
+        // W7: Revising & Editing & Publishing (4 questions)
+        {id: 47, cat: "W7: Revise/Edit/Publish", q: "If you are focused on improving the **coherence** (flow and logical connection of ideas) of your text, you are performing which step?", options: {A: "Drafting", B: "Editing", C: "Revising", D: "Publishing"}, answer: "C"},
+        {id: 48, cat: "W7: Revise/Edit/Publish", q: "Which action falls under the process of **Editing**?", options: {A: "Changing the order of paragraphs", B: "Correcting spelling and punctuation", C: "Adding a new main argument", D: "Choosing a target audience"}, answer: "B"},
+        {id: 49, cat: "W7: Revise/Edit/Publish", q: "Which element is considered **least important** to check when editing an expository text?", options: {A: "Grammar", B: "Consistency of tenses", C: "Coherence of arguments", D: "Spelling"}, answer: "C"}, // Coherence is part of Revising, not Editing.
+        {id: 50, cat: "W7: Revise/Edit/Publish", q: "The final step of **Publishing** a multimodal text requires applying elements appropriate to the chosen text delivery. This mainly involves:", options: {A: "Only using written text", B: "Avoiding all visual elements", C: "Integrating words, images, and layout for sharing", D: "Rewriting the entire draft"}, answer: "C"},
+    ];
+
+    // Array to store the status of each question
+    let reviewStatus = {};
+    items.forEach(item => {
+        reviewStatus[item.id] = { 
+            category: item.cat, 
+            status: 'unanswered', // 'unanswered', 'correct', 'incorrect'
+            attempted: false
+        };
+    });
+
+    // 5. Function to Render Activity Items
+    function renderActivityItems() {
+        const listContainer = document.getElementById('activity-list');
+        listContainer.innerHTML = ''; 
+        items.forEach((item) => {
+            let optionsHtml = '';
+            for (const [key, value] of Object.entries(item.options)) {
+                optionsHtml += `
+                    <label for="q-${item.id}-${key}">
+                        <input type="radio" id="q-${item.id}-${key}" name="q-${item.id}" value="${key}">
+                        <strong>${key}.</strong> ${value}
+                    </label>
+                `;
+            }
+
+            // Removed individual submit button
+            listContainer.innerHTML += `
+                <div class="activity-card" id="q-card-${item.id}">
+                    <span class="badge" style="font-size: 0.8em; color: var(--interactive);">${item.cat}</span><br>
+                    <strong>Question ${item.id}:</strong> ${item.q}
+                    <div class="options-group" id="q-options-${item.id}">
+                        ${optionsHtml}
+                    </div>
+                    <div class="result-box" id="q-result-${item.id}">Please select an answer.</div>
+                </div>`;
+        });
+    }
+
+    // 6. Function to Process ALL Answers at once
+    function processAllAnswers() {
+        // Reset status for re-attempts
+        items.forEach(item => {
+            reviewStatus[item.id].status = 'unanswered';
+            reviewStatus[item.id].attempted = false;
+        });
+
+        items.forEach((item) => {
+            const resultBox = document.getElementById(`q-result-${item.id}`);
+            const selectedOption = document.querySelector(`input[name="q-${item.id}"]:checked`);
+
+            // Hide/Reset previous result box classes
+            resultBox.className = 'result-box';
+            resultBox.innerHTML = 'Please select an answer.';
+
+            // Check if an option was selected
+            if (selectedOption) {
+                const userAnswer = selectedOption.value;
+                reviewStatus[item.id].attempted = true;
+
+                // Disable all radio buttons after the first attempt
+                document.querySelectorAll(`input[name="q-${item.id}"]`).forEach(radio => radio.disabled = true);
+
+                if (userAnswer === item.answer) {
+                    resultBox.className = 'result-box result-correct';
+                    resultBox.innerHTML = '**Feedback:** Correct! Great job.';
+                    reviewStatus[item.id].status = 'correct';
+                } else {
+                    resultBox.className = 'result-box result-incorrect';
+                    resultBox.innerHTML = '**Feedback:** Incorrect. The correct answer was **' + item.answer + '**. Review the lesson discussion for this topic.';
+                    reviewStatus[item.id].status = 'incorrect';
+                }
+            }
+        });
+        
+        // Ensure the activity section is not hidden when results are displayed
+        document.getElementById('activity').classList.remove('hidden');
+    }
+
+    // Function to calculate scores
+    function calculateScores() {
+        let correctCount = 0;
+        let incorrectCount = 0;
+        let unansweredCount = 0;
+        const totalQuestions = items.length;
+
+        for (const id in reviewStatus) {
+            if (reviewStatus[id].status === 'correct') {
+                correctCount++;
+            } else if (reviewStatus[id].status === 'incorrect') {
+                incorrectCount++;
+            } else {
+                unansweredCount++;
+            }
+        }
+        
+        return { correctCount, incorrectCount, unansweredCount, totalQuestions };
+    }
+
+    // 7. Function to Show Final Score (Total Score)
+    function showFinalScore() {
+        // The processAllAnswers function must be called before this
+        const { correctCount, incorrectCount, unansweredCount, totalQuestions } = calculateScores();
+
+        const totalAttempted = correctCount + incorrectCount;
+        const scorePercentage = totalQuestions > 0 ? ((correctCount / totalQuestions) * 100).toFixed(2) : 0;
+        const passingScore = 35; // Example passing score (70% of 50 is 35)
+
+        const scoreBox = document.getElementById('score-box');
+        const scoreText = document.getElementById('score-text');
+
+        let message = `You have attempted **${totalAttempted}** out of ${totalQuestions} questions. <br>`;
+        message += `<span style="color: var(--accent);">Correct Answers: **${correctCount}**</span> <br>`;
+        message += `<span style="color: #dc3545;">Incorrect Answers: **${incorrectCount}**</span> <br>`;
+        if (unansweredCount > 0) {
+             message += `Unanswered Questions: **${unansweredCount}** <br>`;
+        }
+        message += `<br>Your Total Score (out of 50): **${correctCount} / ${totalQuestions}** (${scorePercentage}%) <br>`;
+        
+        if (correctCount >= passingScore) {
+            message += `<strong style="color: var(--accent);">Excellent! You passed the minimum score of ${passingScore}!</strong>`;
+        } else if (totalAttempted === totalQuestions && correctCount < passingScore) {
+            message += `<strong style="color: var(--danger);">You scored below the minimum score of ${passingScore}. Please review your recommended topics.</strong>`;
+        } else {
+             message += `Minimum passing score is ${passingScore}$. Keep going!`;
+        }
+
+        scoreText.innerHTML = message;
+        scoreBox.style.display = 'block';
+        scoreBox.scrollIntoView({ behavior: 'smooth' }); // Scroll to the result
+    }
+    
+    // 8. Function to Download Results
+    function downloadResults() {
+        // The processAllAnswers function must be called before this
+        const { correctCount, incorrectCount, unansweredCount, totalQuestions } = calculateScores();
+        
+        const learnerName = document.getElementById('learner-name').value || "Unnamed Learner";
+        const learnerGrade = document.getElementById('learner-grade').value;
+        const learnerSection = document.getElementById('learner-section').value || "N/A";
+
+        const scorePercentage = totalQuestions > 0 ? ((correctCount / totalQuestions) * 100).toFixed(2) : 0;
+        const date = new Date().toLocaleDateString();
+
+        let content = `--- English Lesson Quiz Results ---\n`;
+        content += `Date: ${date}\n`;
+        content += `Name: ${learnerName}\n`;
+        content += `Grade Level: ${learnerGrade}\n`;
+        content += `Section: ${learnerSection}\n`;
+        content += `\n--- Performance Summary ---\n`;
+        content += `Total Questions: ${totalQuestions}\n`;
+        content += `Correct Answers: ${correctCount}\n`;
+        content += `Incorrect Answers: ${incorrectCount}\n`;
+        content += `Unanswered: ${unansweredCount}\n`;
+        content += `Final Score: ${correctCount} / ${totalQuestions}\n`;
+        content += `Percentage: ${scorePercentage}%\n`;
+        
+        // Detailed breakdown by Category
+        const categoryCounts = {};
+        items.forEach(item => {
+            if (!categoryCounts[item.cat]) {
+                categoryCounts[item.cat] = { total: 0, correct: 0 };
+                categoryCounts[item.cat].incorrect = 0; // Added incorrect count
+            }
+            categoryCounts[item.cat].total++;
+            if (reviewStatus[item.id].status === 'correct') {
+                categoryCounts[item.cat].correct++;
+            } else if (reviewStatus[item.id].status === 'incorrect') {
+                categoryCounts[item.cat].incorrect++;
+            }
+        });
+        
+        content += `\n--- Breakdown by Topic (Correct/Total) ---\n`;
+        for (const cat in categoryCounts) {
+            content += `${cat}: ${categoryCounts[cat].correct} / ${categoryCounts[cat].total} (Incorrect: ${categoryCounts[cat].incorrect})\n`;
+        }
+        content += `\n--- End of Report ---`;
+
+        // Create a downloadable Blob
+        const blob = new Blob([content], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Results_${learnerName.replace(/\s/g, '_')}_${date.replace(/\//g, '-')}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        
+        alert(`Results downloaded successfully for ${learnerName}! Check your downloads folder.`);
+    }
+
+
+    // 9. Function to Show Study Recommendation
+    function showRecommendation() {
+        // The processAllAnswers function must be called before this
+        const counts = {};
+        let totalIncorrect = 0;
+
+        // 1. Count INCORRECTLY answered questions per category
+        for (const id in reviewStatus) {
+            if (reviewStatus[id].status === 'incorrect') {
+                const cat = reviewStatus[id].category;
+                counts[cat] = (counts[cat] || 0) + 1;
+                totalIncorrect++;
+            }
+        }
+
+        const recBox = document.getElementById('recommendation-box');
+        const recText = document.getElementById('recommendation-text');
+
+        if (totalIncorrect === 0) {
+            // Check if all are answered correctly or if none are attempted
+            let totalAttempted = Object.values(reviewStatus).filter(s => s.attempted).length;
+            if (totalAttempted === 0) {
+                recText.innerHTML = "You haven't selected any answers yet. **Please attempt the quiz!**";
+            } else {
+                recText.innerHTML = "Congratulations! You scored perfectly on your attempts. **No study recommendation needed!**";
+            }
+            recBox.style.display = 'block';
+            recBox.scrollIntoView({ behavior: 'smooth' });
+            return;
+        }
+
+        // 2. Find the category with the highest incorrect count
+        let highestCount = 0;
+        let recommendedCategories = [];
+
+        for (const cat in counts) {
+            if (counts[cat] > highestCount) {
+                highestCount = counts[cat];
+                recommendedCategories = [cat]; // Reset and start new highest
+            } else if (counts[cat] === highestCount) {
+                recommendedCategories.push(cat); // Add to ties
+            }
+        }
+
+        // 3. Display the recommendation
+        if (recommendedCategories.length === 1) {
+            recText.innerHTML = `You had **${highestCount}** incorrect answers in **${recommendedCategories[0]}**. We highly recommend focusing your study time on the concepts in **${recommendedCategories[0]}** (re-read the lesson discussion for that week).`;
+        } else {
+            recText.innerHTML = `You had a tie with **${highestCount}** incorrect answers in multiple topics. Please focus equally on: **${recommendedCategories.join(', ')}**.`;
+        }
+        
+        recBox.style.display = 'block';
+        recBox.scrollIntoView({ behavior: 'smooth' }); // Scroll to the result
+    }
+    
+    // 10. PPTX Generator (No changes from previous version)
+    function makePPT() {
+        let pptx = new PptxGenJS();
+        
+        // Slide 1: Title
+        let s1 = pptx.addSlide();
+        s1.addText("Grade 7 English: Learning Facts", { x:1, y:1, w:'80%', fontSize:36, bold:true, align:'center', color:'e83e8c' });
+        s1.addText("Lessons: How to Read and Write Fact-Telling Stories", { x:1, y:2, w:'80%', fontSize:24, align:'center' });
+
+        // Slide 2: Structure & Clues (W1-W3)
+        let s2 = pptx.addSlide();
+        s2.addText("Reading and Finding Clues", { x:0.5, y:0.5, fontSize:28, bold:true });
+        s2.addText("W1: Compare Things:", { x:0.5, y:1.5, fontSize:20, bold:true, color:'007bff' });
+        s2.addBullet({ text: "Use Bridge Words (like 'but'). Use the A then B way (Block) or A and B way (Point-by-Point).", options: { x:1, y:2.2, fontSize:18 } });
+        s2.addText("W2/W3: Be a Detective:", { x:0.5, y:3.2, fontSize:20, bold:true, color:'28a745' });
+        s2.addBullet({ text: "Find Clues (Inference) to guess the writer's plan (Purpose) and who is reading (Audience).", options: { x:1, y:3.9, fontSize:18 } });
+        s2.addBullet({ text: "Use Picture Organizers (like charts/Venn Diagrams) to show facts.", options: { x:1, y:4.5, fontSize:18 } });
+
+
+        // Slide 3: Evidence, True Check, and Tricks (W4-W5)
+        let s3 = pptx.addSlide();
+        s3.addText("Using Words and Checking Truth", { x:0.5, y:0.5, fontSize:28, bold:true });
+        s3.addText("W4: Borrowing Words:", { x:0.5, y:1.5, fontSize:20, bold:true, color:'007bff' });
+        s3.addBullet({ text: "Learn 3 ways: Quote (exact words), Paraphrase (your words), and Summarize (short idea).", options: { x:1, y:2.2, fontSize:18 } });
+        s3.addText("W5: Is It True? (Media Tricks):", { x:0.5, y:3.2, fontSize:20, bold:true, color:'fd7e14' });
+        s3.addBullet({ text: "Tell Facts (can be proven) from Opinions (feelings).", options: { x:1, y:3.9, fontSize:18 } });
+        s3.addBullet({ text: "Spot the Tricks (Propaganda): using fame (Testimonial), fear, or acting like a Plain Person.", options: { x:1, y:4.5, fontSize:18 } });
+
+
+        // Slide 4: Writing and Fixing (W6-W7)
+        let s4 = pptx.addSlide();
+        s4.addText("Writing and Making It Perfect", { x:0.5, y:0.5, fontSize:28, bold:true });
+        s4.addText("W6: News Story Order:", { x:0.5, y:1.5, fontSize:20, bold:true, color:'007bff' });
+        s4.addBullet({ text: "Use an Outline to plan. Use the Upside-Down Pyramid: Biggest news first (Lead, Body, Tail).", options: { x:1, y:2.2, fontSize:18 } });
+        s4.addText("W7: Final Check:", { x:0.5, y:3.2, fontSize:20, bold:true, color:'28a745' });
+        s4.addBullet({ text: "Make a final paper (Publish) with words and pictures.", options: { x:1, y:3.9, fontSize:18 } });
+        s4.addBullet({ text: "Revise (Fix Big Ideas/Flow) and Edit (Fix Small Mistakes/Spelling).", options: { x:1, y:4.5, fontSize:18 } });
+
+
+        pptx.writeFile({ fileName: "Grade7_English_Q3_Lesson_Simple.pptx" });
+    }
+
+    // Call the function to render the activity list when the script loads
+    window.onload = renderActivityItems;
+</script>
+
+</body>
+</html>
